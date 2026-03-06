@@ -1,0 +1,47 @@
+start
+-> Read Email
+-> Classify Intent
+    -> Doc Search
+    -> Bug Track
+    -> Human Review
+-> Draft Reply
+    -> Human Review
+    -> Send Reply
+end
+----------------------------------------------------
+o The agent should read incoming customer emails
+o Classify emails by urgency and topic
+o Search relevant documentation to answer questions
+o Draft appropriate responses
+o Escalate complex issues to human agents
+o Schedule follow ups when needed
+-----------------------------------------------------
+- Read email : Extract and parse email content
+- Classify Intent : Use an LLM to categorize urgency and topic, then route to appropriate action
+- Doc Search : Query knowledge base for relevant information
+- Bug Track : Create or update issues in tracking system
+- Draft Reply : Generate an appropriate responses
+- Human Review : Escalate to human agent for approval or handling
+- Send Reply : Dispatch the email responses
+-----------------------------------------------------
+We need to track:-
+    - Original email and sender information
+    - Classification results
+    - Search result and customer data
+    - Draft response
+    - Execution metadaat
+-----------------------------------------------------
+workflow = blueprint of the AI system
+nodes = steps in the system
+edges = transitions
+state = shared memory
+-----------------------------------------------------
+email-agent/
+│
+├── .env
+├── main.py
+├── agent.py
+├── state.py
+├── nodes.py
+├── requirements.txt
+└── venv/

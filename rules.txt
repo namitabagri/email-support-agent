@@ -1,0 +1,30 @@
+- When building an agent with LangGraph, first break it into discrete steps called "nodes".
+- Then describe the different decisions and transitions from each of your nodes.
+- Finally, connect nodes together through a shared "state" that each node can read from and write to.
+
+o Each step in your workflow becomes a node - a function that does one specific task.
+o Sketch out how these steps connect to each other
+o Decision of which path to take happens inside each node.
+
+- LLM STEP : Use when you need to understand, analyze, generate text, or make reasoning decisions
+- DATA STEPS : Use when you need to retrieve information
+- ACTION STEPS : Use when you need to perform external actions
+- USER INPUT STEPS : Use when you need human intervention
+
+o LLM STEP has static and dynamic context coming from prompt and state respectively
+
+What belongs in a state?
+- Data that needs to persist across steps, then it goes into state
+
+What does not belong in state?
+- Data that can be computed from other data. Compute it when needed instead of storing it in state.
+
+* Keep states raw, make the state store raw data, not formatted data.
+* Format prompts inside nodes when you need them
+* This is required so that different nodes can format the same data differently for their needs
+* You can change prompt templates without changing state schema
+* Debugging is clearer, you see what exactly each node received
+* Agent can evolve without breaking state.
+
+-- Implement each step as a function.
+-- A node in LangGraph is just a function that takes current state and returns updates to it.
